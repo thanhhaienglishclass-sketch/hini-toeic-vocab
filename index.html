@@ -1729,6 +1729,52 @@ progress::-moz-progress-bar {
 [data-theme="dark"] dialog { background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); }
 [data-theme="dark"] .word summary::after { filter: invert(0.8); }
 
+/* Word List Summary: POS tag, IPA, quick speaker & mobile-friendly layout */
+.word-lead {
+  display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto;
+}
+.word summary .sound {
+  flex: 0 0 auto; width: 32px; height: 32px; min-width: 32px; min-height: 32px;
+  padding: 0; border-radius: 10px;
+  justify-content: center; align-items: center;
+  background: var(--accent-soft); border: 1px solid var(--accent-border);
+  color: var(--accent);
+}
+.word summary .sound:hover {
+  background: var(--accent); border-color: var(--accent); color: #fff;
+}
+.word summary .sound svg { width: 15px; height: 15px; }
+.word-title {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+  flex: 1; min-width: 0; overflow-wrap: break-word; word-break: normal;
+}
+.word-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 7px;
+  min-width: 0;
+}
+.word-ord {
+  font-size: .8rem; font-weight: 700; color: var(--muted); margin-right: 5px;
+}
+.pos-tag {
+  display: inline-block;
+  font-size: .83rem; font-weight: 700; font-style: italic;
+  color: var(--accent); white-space: nowrap;
+}
+.word-head .ipa {
+  font-size: .84rem; color: var(--muted); font-weight: 500;
+}
+.word-meaning {
+  color: var(--ink-2); font-size: .92rem; line-height: 1.4;
+}
+[data-theme="dark"] .pos-tag { color: #93c5fd; }
+[data-theme="dark"] .word-head .ipa { color: #94a3b8; }
+[data-theme="dark"] .word summary .sound {
+  background: rgba(59, 130, 246, .18); border-color: rgba(96, 165, 250, .4); color: #93c5fd;
+}
+[data-theme="dark"] .word summary .sound:hover {
+  background: var(--accent); border-color: var(--accent); color: #fff;
+}
+
 @media (max-width: 960px) {
   .tier-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .unit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1737,6 +1783,17 @@ progress::-moz-progress-bar {
   .sm2-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mem-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hf-nav-btn span { display: none; }
+  .word summary {
+    flex-wrap: wrap; align-items: flex-start; gap: 8px 10px; padding: 12px 13px;
+  }
+  .word summary .word-lead { order: 0; margin-top: 1px; }
+  .word summary .word-title { order: 1; flex: 1 1 0%; min-width: 0; }
+  .word summary::after { order: 2; align-self: flex-start; margin-top: 7px; }
+  .word summary .row-level {
+    order: 3; flex: 1 0 100%;
+    flex-direction: row; flex-wrap: wrap; justify-content: flex-start; align-items: center;
+    gap: 6px; padding-top: 8px; border-top: 1px dashed var(--line);
+  }
 }
 @media (max-width: 520px) {
   .tier-grid, .unit-grid { grid-template-columns: 1fr; }
@@ -1776,6 +1833,13 @@ document.addEventListener("DOMContentLoaded", () => {
     'prep phrase': 'Cụm giới từ', 'noun phrase': 'Cụm danh từ', 'adj phrase': 'Cụm tính từ',
     prep: 'Giới từ', conjunction: 'Liên từ',
     'noun/verb': 'Danh từ / Động từ', 'adv/adj': 'Trạng từ / Tính từ',
+  };
+  const kindShort = {
+    noun: 'n', verb: 'v', adj: 'adj', adv: 'adv',
+    idiom: 'idiom', collocation: 'colloc', 'phrasal verb': 'phr.v',
+    'prep phrase': 'prep.phr', 'noun phrase': 'n.phr', 'adj phrase': 'adj.phr',
+    prep: 'prep', conjunction: 'conj',
+    'noun/verb': 'n/v', 'adv/adj': 'adv/adj',
   };
   const drawings = {
     sentence: '<path d="M5 6h14M5 12h8m-8 6h14"/><path d="m16 11 1.5 1.5L21 9"/>',
@@ -2165,6 +2229,11 @@ document.addEventListener("DOMContentLoaded", () => {
     return `<button class="star-btn" type="button" data-star="${row.id}" aria-pressed="${active}" aria-label="${active ? 'Bỏ ghim từ này' : 'Ghim lưu từ này'}">${icon('star')}${showLabel ? `<span>${active ? 'Đã ghim' : 'Ghim từ'}</span>` : ''}</button>`;
   };
   const ipa = row => row.ipa ? `<span class="ipa" lang="en">/${esc(row.ipa)}/</span>` : '';
+  const posTag = row => {
+    const abbr = kindShort[row.kind] || row.kind;
+    const full = kinds[row.kind] || row.kind;
+    return abbr ? `<span class="pos-tag" title="${esc(full)}">(${esc(abbr)})</span>` : '';
+  };
   const freqBadge = row => {
     const f = termFreq(row);
     const o = termOcc(row);
@@ -2403,8 +2472,18 @@ document.addEventListener("DOMContentLoaded", () => {
     const current = status(row);
     return `<details class="word">
       <summary>
-        ${starButton(row, false)}
-        <span class="word-title"><b lang="en">${esc(row.term)}</b><span>${esc(row.meaning)}</span></span>
+        <span class="word-lead">
+          ${starButton(row, false)}
+          ${speakButton(row, false)}
+        </span>
+        <span class="word-title">
+          <span class="word-head">
+            <b lang="en">${esc(row.term)}</b>
+            ${posTag(row)}
+            ${ipa(row)}
+          </span>
+          <span class="word-meaning">${esc(row.meaning)}</span>
+        </span>
         <span class="row-level">${freqBadge(row)}${leechBadge(row)}${showLocation ? `<span class="year-tag">${row.year}</span>` : ''}${levelBadge(row.level)} <span class="status status-${current}">${statuses[current]}</span></span>
       </summary>
       <div class="word-detail">
@@ -2422,10 +2501,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const wf = wordFamily(row);
     return `<details class="word" data-concept="${esc(concept.key)}">
       <summary>
-        ${starButton(row, false)}
+        <span class="word-lead">
+          ${starButton(row, false)}
+          ${speakButton(row, false)}
+        </span>
         <span class="word-title">
-          <b lang="en">${orderNum ? `<span class="muted small" style="margin-right:6px">#${orderNum}</span>` : ''}${esc(row.term)}</b>
-          <span>${esc(row.meaning)}</span>
+          <span class="word-head">
+            <b lang="en">${orderNum ? `<span class="word-ord">#${orderNum}</span>` : ''}${esc(row.term)}</b>
+            ${posTag(row)}
+            ${ipa(row)}
+          </span>
+          <span class="word-meaning">${esc(row.meaning)}</span>
         </span>
         <span class="row-level">
           <span class="freq-badge">${icon('flame')} ${concept.occurrences} lần · ${concept.yearCount}/8 năm</span>
@@ -3773,8 +3859,11 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
     if (action.speak) {
+      event.preventDefault();
+      event.stopPropagation();
       window.clearTimeout(playback);
       speak(byId.get(action.speak));
+      return;
     }
     if (action.example) playClip(byId.get(action.example), true);
     if (action.status) {
