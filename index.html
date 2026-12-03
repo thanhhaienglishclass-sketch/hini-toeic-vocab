@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#2563eb">
-  <meta name="description" content="Tổng hợp toàn bộ kho từ vựng TOEIC Reading ETS 2018–2026 (8 bộ đề, 70 đề thi thật) tích hợp Lộ trình T0801 (60 buổi · 44 Unit · Thẻ báo bài 1 ảnh), Từ phổ biến không trùng lặp và Dark Mode.">
-  <title>HINI Reading Lab · Lộ trình T0801 &amp; Kho Từ vựng ETS 2018–2026</title>
+  <meta name="description" content="Từ vựng làm bài tập về nhà (60 buổi · 44 Unit · Thẻ báo bài 1 ảnh) &amp; Tổng hợp kho từ vựng TOEIC Reading ETS 2018–2026 (8 bộ đề, 70 đề thi thật), Hướng dẫn sử dụng trực quan và Dark Mode.">
+  <title>HINI Reading Lab · Từ vựng làm bài tập về nhà &amp; Kho ETS 2018–2026</title>
   <script>
     (function(){
       try {
@@ -1314,28 +1314,70 @@ progress::-moz-progress-bar {
   display: flex; align-items: center; gap: 8px; flex: 0 0 auto;
 }
 .hf-nav-btn {
-  display: inline-flex; align-items: center; gap: 6px;
-  min-height: 40px; padding: 0 13px; border-radius: 12px;
+  display: inline-flex; align-items: center; gap: 5px;
+  min-height: 36px; padding: 0 11px; border-radius: 10px;
   background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
   border: 1px solid #fcd34d; color: #b45309;
-  font-size: .86rem; font-weight: 750; text-decoration: none;
+  font-size: .81rem; font-weight: 700; text-decoration: none;
   transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
 }
-.hf-nav-btn svg { width: 16px; height: 16px; }
+.hf-nav-btn svg { width: 15px; height: 15px; }
 .hf-nav-btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-xs); }
 .hf-nav-btn[aria-current="page"] { background: #d97706; border-color: #b45309; color: #fff; }
 
 .rm-nav-btn {
-  display: inline-flex; align-items: center; gap: 6px;
-  min-height: 40px; padding: 0 13px; border-radius: 12px;
-  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
-  border: 1px solid #6ee7b7; color: #047857;
-  font-size: .86rem; font-weight: 750; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 7px;
+  min-height: 44px; padding: 0 15px; border-radius: 13px;
+  background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+  border: 1.5px solid #047857; color: #fff;
+  font-size: .9rem; font-weight: 800; text-decoration: none;
+  box-shadow: 0 6px 16px -6px rgba(5, 150, 105, .55);
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+.rm-nav-btn svg { width: 20px; height: 20px; flex: 0 0 20px; }
+.rm-nav-btn:hover { transform: translateY(-1px); filter: brightness(1.06); box-shadow: 0 10px 20px -8px rgba(5, 150, 105, .65); }
+.rm-nav-btn[aria-current="page"] {
+  background: linear-gradient(135deg, #047857 0%, #0f766e 100%);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, .28);
+}
+
+.guide-nav-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  min-height: 36px; padding: 0 11px; border-radius: 10px;
+  background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent);
+  font-size: .81rem; font-weight: 700; text-decoration: none;
   transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
 }
-.rm-nav-btn svg { width: 16px; height: 16px; }
-.rm-nav-btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-xs); }
-.rm-nav-btn[aria-current="page"] { background: #059669; border-color: #047857; color: #fff; }
+.guide-nav-btn svg { width: 15px; height: 15px; }
+.guide-nav-btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-xs); }
+.guide-nav-btn[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* User Guide View */
+.guide-grid { display: grid; gap: 18px; margin-top: 20px; }
+.guide-card {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 20px; align-items: center;
+  padding: 22px 24px; border-radius: 20px;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-xs);
+}
+.guide-copy { display: grid; gap: 10px; }
+.guide-step-pill {
+  display: inline-flex; align-items: center; gap: 6px; width: fit-content;
+  padding: 3px 10px; border-radius: 999px; font-size: .75rem; font-weight: 800;
+  background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border);
+}
+.guide-copy h2 { font-family: var(--font-display); font-size: 1.18rem; font-weight: 800; color: var(--ink); }
+.guide-list { margin: 0; padding-left: 18px; display: grid; gap: 6px; color: var(--ink-2); font-size: .91rem; line-height: 1.5; }
+.guide-list strong { color: var(--ink); }
+.guide-illus {
+  border-radius: 16px; overflow: hidden;
+  border: 1.5px solid var(--line); background: #f8fafc;
+  box-shadow: var(--shadow-sm);
+}
+.guide-illus svg { display: block; width: 100%; height: auto; }
+.guide-caption {
+  padding: 8px 12px; font-size: .78rem; font-weight: 650; color: var(--muted);
+  background: var(--surface-2); border-top: 1px solid var(--line); text-align: center;
+}
 
 /* ===== T0801 ROADMAP (60 SESSIONS, 44+ UNITS & 1-SCREENSHOT REPORT CARD) ===== */
 .level.a2 { background: #e0f2fe; color: #0369a1; }
@@ -1972,11 +2014,20 @@ progress::-moz-progress-bar {
   background: var(--accent); border-color: var(--accent); color: #fff;
 }
 [data-theme="dark"] .rm-nav-btn {
-  background: rgba(16, 185, 129, .16); border-color: rgba(52, 211, 153, .42); color: #6ee7b7;
+  background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+  border-color: #10b981; color: #fff;
 }
 [data-theme="dark"] .rm-nav-btn[aria-current="page"] {
-  background: #059669; border-color: #10b981; color: #fff;
+  background: linear-gradient(135deg, #047857 0%, #0f766e 100%);
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, .34);
 }
+[data-theme="dark"] .guide-nav-btn {
+  background: rgba(59, 130, 246, .16); border-color: rgba(96, 165, 250, .4); color: #93c5fd;
+}
+[data-theme="dark"] .guide-nav-btn[aria-current="page"] {
+  background: var(--accent); border-color: var(--accent); color: #fff;
+}
+[data-theme="dark"] .guide-illus { background: #0f172a; border-color: var(--line-strong); }
 [data-theme="dark"] .level.a2 { background: rgba(14, 165, 233, .2); color: #7dd3fc; }
 [data-theme="dark"] .report-brand { color: #93c5fd; }
 [data-theme="dark"] .round-chip.r1 { background: rgba(59, 130, 246, .2); color: #93c5fd; }
@@ -1988,11 +2039,14 @@ progress::-moz-progress-bar {
 @media (max-width: 960px) {
   .tier-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .unit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .guide-card { grid-template-columns: 1fr; padding: 18px; }
 }
 @media (max-width: 640px) {
   .sm2-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mem-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hf-nav-btn span, .rm-nav-btn span { display: none; }
+  .hf-nav-btn span, .guide-nav-btn span { display: none; }
+  .rm-nav-btn { min-height: 40px; padding: 0 11px; font-size: .82rem; }
+  .rm-nav-btn svg { width: 18px; height: 18px; flex: 0 0 18px; }
   .t0801-controls { grid-template-columns: 1fr; }
   .report-card { padding: 14px 14px; }
   .report-task { padding: 10px 12px; }
@@ -2082,6 +2136,7 @@ document.addEventListener("DOMContentLoaded", () => {
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/>',
     history: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>',
     calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.4 1.6c-.8.8-1.9 1.2-1.9 2.4m0 3.5h.01"/>',
   };
   const icon = name => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${drawings[name]}</svg>`;
   const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
@@ -2650,7 +2705,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const t = y && yearTests[y].includes(p.get('test') || '') ? p.get('test') : '';
     const pt = t && /^[567]$/.test(p.get('part') || '') ? p.get('part') : '';
     const v = p.get('view');
-    const view = (v === 'notebook' || v === 'highfreq' || v === 'roadmap') ? v : '';
+    const view = (v === 'notebook' || v === 'highfreq' || v === 'roadmap' || v === 'guide') ? v : '';
     const tierParam = p.get('tier') || '';
     const tier = resolveTierId(tierParam);
     const unitNum = Number(p.get('unit') || '0');
@@ -2671,15 +2726,19 @@ document.addEventListener("DOMContentLoaded", () => {
   const hrefUnit = (tier, unitIdx) => `#view=highfreq&tier=${tier}&unit=${unitIdx}`;
   const hrefRoadmap = (sess = 0) => sess ? `#view=roadmap&session=${sess}` : '#view=roadmap';
   const hrefRoadmapUnit = (unitNum, round = 0) => round ? `#view=roadmap&unit=${unitNum}&round=${round}` : `#view=roadmap&unit=${unitNum}`;
+  const hrefGuide = () => '#view=guide';
 
   function updateTitle() {
     const hfLink = document.querySelector('.hf-nav-btn');
     if (hfLink) hfLink.toggleAttribute('aria-current', route.view === 'highfreq');
     const rmLink = document.querySelector('.rm-nav-btn');
     if (rmLink) rmLink.toggleAttribute('aria-current', route.view === 'roadmap');
-    if (route.view === 'roadmap' && route.unit) {
-      document.title = `T0801 · Unit ${deckNumber(route.unit)}${route.round ? ` · Lần ${route.round}` : ''} | HINI Reading Lab`;
-    } else if (route.view === 'roadmap') document.title = 'Lộ trình T0801 (60 Buổi · 44 Unit) | HINI Reading Lab';
+    const gLink = document.querySelector('.guide-nav-btn');
+    if (gLink) gLink.toggleAttribute('aria-current', route.view === 'guide');
+    if (route.view === 'guide') document.title = 'Hướng dẫn sử dụng | HINI Reading Lab';
+    else if (route.view === 'roadmap' && route.unit) {
+      document.title = `Từ vựng BTVN · Unit ${deckNumber(route.unit)}${route.round ? ` · Lần ${route.round}` : ''} | HINI Reading Lab`;
+    } else if (route.view === 'roadmap') document.title = 'Từ vựng làm bài tập về nhà (60 Buổi · 44 Unit) | HINI Reading Lab';
     else if (route.view === 'highfreq' && route.unit) {
       const t = hfTierById.get(route.tier);
       document.title = `${t.title} · Bộ ${deckNumber(route.unit)} | HINI Reading Lab`;
@@ -2688,7 +2747,7 @@ document.addEventListener("DOMContentLoaded", () => {
     else if (route.part) document.title = `ETS ${route.year} · Test ${route.test} · Part ${route.part} | HINI Reading Lab`;
     else if (route.test) document.title = `ETS ${route.year} · Test ${route.test} | HINI Reading Lab`;
     else if (route.year) document.title = `ETS ${route.year} | HINI Reading Lab`;
-    else document.title = 'HINI Reading Lab · Lộ trình T0801 & Kho Từ vựng ETS 2018–2026';
+    else document.title = 'HINI Reading Lab · Từ vựng làm bài tập về nhà & Kho ETS 2018–2026';
   }
 
   function updateNotebookCount() {
@@ -2856,7 +2915,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return `${showYear ? `<span class="year-tag">ETS ${row.year}</span>` : ''}${levelBadge(row.level)}<span>Test ${row.test}</span><span>${esc(kinds[row.kind] || row.kind)}</span>${freqBadge(row)}${leechBadge(row)}`;
   }
   function sourceLabel(row) {
-    if (row.year === 'NỀN') return `Nền tảng T0801 · Unit ${deckNumber(row.test)}`;
+    if (row.year === 'NỀN') return `Nền tảng BTVN · Unit ${deckNumber(row.test)}`;
     const loc = row.cloze?.loc || '';
     const locText = !loc ? `Part ${rowPart(row)}`
       : loc.startsWith('Part') ? loc
@@ -2882,7 +2941,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function vocabularyRow(row, showLocation = false) {
     const link = showLocation
       ? (row.year === 'NỀN'
-        ? `<a href="${hrefRoadmapUnit(row.test)}">T0801 · Unit ${deckNumber(row.test)}</a>`
+        ? `<a href="${hrefRoadmapUnit(row.test)}">Từ vựng BTVN · Unit ${deckNumber(row.test)}</a>`
         : `<a href="${hrefPart(row.year, row.test, rowPart(row))}">ETS ${row.year} · T${row.test} · P${rowPart(row)}</a>`)
       : '';
     const current = status(row);
@@ -2945,7 +3004,7 @@ document.addEventListener("DOMContentLoaded", () => {
           ${topics[row.topic] ? `<span>${esc(topics[row.topic])}</span>` : ''}
           ${ipa(row)}
           ${speakButton(row, false, 'Nghe từ')}
-          ${isFoundation ? `<span class="muted small">Từ nền tảng Tháng 1 · T0801</span>` : `<span class="muted small">Xuất hiện: ETS ${concept.years.join(', ')}</span>`}
+          ${isFoundation ? `<span class="muted small">Từ nền tảng Tháng 1 · BTVN</span>` : `<span class="muted small">Xuất hiện: ETS ${concept.years.join(', ')}</span>`}
         </div>
         ${concept.contexts.length > 1 ? `<div class="ctx-tabs" role="tablist" aria-label="Xem ngữ cảnh ở các năm ETS khác nhau">
           ${concept.contexts.map((ctxRow, idx) => `<button type="button" class="ctx-tab" data-ctx-key="${esc(concept.key)}" data-ctx-idx="${idx}" aria-pressed="${idx === 0}">ETS ${ctxRow.year} · T${ctxRow.test} P${rowPart(ctxRow)}</button>`).join('')}
@@ -3013,9 +3072,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     main.innerHTML = `<section class="subhero">
       <a class="back" href="${hrefHome()}">${icon('back')} Về trang chủ</a>
-      <p class="eyebrow">LỘ TRÌNH TỔNG THỂ T0801 · 60 BUỔI · 44 UNIT CHÍNH + MỞ RỘNG</p>
-      <h1>Lộ trình Từ vựng T0801</h1>
-      <p class="lede"><strong>Tháng 1 (Unit 01–12):</strong> Nền tảng A1–A2 dễ tiếp cận · <strong>Tháng 2–4 (Unit 13–44):</strong> Nâng dần lên B1 → B2 trích trực tiếp từ đề thi thật ETS 2018–2026 (0% trùng lặp). Chọn đúng <strong>Buổi học</strong> để làm đủ lịch SRS 4 lần và <strong>chụp 1 ảnh báo bài gửi Giáo viên</strong>.</p>
+      <p class="eyebrow">TỪ VỰNG LÀM BÀI TẬP VỀ NHÀ · 60 BUỔI · 44 UNIT CHÍNH + MỞ RỘNG</p>
+      <h1>Từ vựng làm bài tập về nhà</h1>
+      <p class="lede"><strong>Tháng 1 (Unit 01–12):</strong> Nền tảng A1–A2 dễ tiếp cận · <strong>Tháng 2–4 (Unit 13–44):</strong> Nâng dần lên B1 → B2 trích trực tiếp từ đề thi thật ETS 2018–2026 (0% trùng lặp). Chọn đúng <strong>Buổi học</strong> để làm đủ lịch ôn 4 lần và <strong>chụp 1 ảnh báo bài gửi Giáo viên</strong>.</p>
     </section>
 
     <div class="t0801-controls">
@@ -3040,7 +3099,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     <section class="report-card ${allPassed ? 'is-complete' : ''}" id="t0801-report-card" aria-label="Thẻ báo bài Buổi ${deckNumber(sess)}">
       <div class="report-top">
-        <span class="report-brand">${icon('calendar')} HINI ENGLISH · BÁO CÁO BTVN TỪ VỰNG T0801</span>
+        <span class="report-brand">${icon('calendar')} HINI ENGLISH · BÁO CÁO TỪ VỰNG BTVN</span>
         <span class="report-status-pill ${allPassed ? 'ok' : 'pending'}">${allPassed ? `✓ HOÀN THÀNH ĐỦ ${passedTasks}/${tasks.length} BÀI` : `ĐÃ ĐẠT ${passedTasks}/${tasks.length} BÀI`}</span>
       </div>
       <div class="report-identity">
@@ -3095,11 +3154,11 @@ document.addEventListener("DOMContentLoaded", () => {
     <section class="study-panel" style="margin-top:22px" aria-labelledby="t0801-units-title">
       <div class="section-head">
         <div>
-          <h2 id="t0801-units-title">Danh sách Unit theo Lộ trình T0801 (0% trùng lặp)</h2>
+          <h2 id="t0801-units-title">Danh sách Unit Từ vựng làm bài tập về nhà (0% trùng lặp)</h2>
           <p class="muted">44 Unit chính thức (Unit 01–12 Nền A1–A2 · Unit 13–27 B1 ETS · Unit 28–44 B2 ETS) + ${extraUnits.length} Unit Mở rộng 750–900+</p>
         </div>
       </div>
-      <div class="chips" aria-label="Lọc giai đoạn T0801">
+      <div class="chips" aria-label="Lọc giai đoạn BTVN">
         ${chips([
           ['core', `44 Unit chính · 44`],
           ['p1', `Tháng 1 · Nền A1–A2 (U01–12)`],
@@ -3171,12 +3230,12 @@ document.addEventListener("DOMContentLoaded", () => {
     main.innerHTML = `<section class="subhero">
       <nav class="breadcrumb" aria-label="Đường dẫn">
         <a href="${hrefHome()}">Trang chủ</a><span aria-hidden="true">/</span>
-        <a href="${hrefRoadmap(sess)}">Lộ trình T0801 (Buổi ${deckNumber(sess)})</a><span aria-hidden="true">/</span>
+        <a href="${hrefRoadmap(sess)}">Từ vựng làm bài tập về nhà (Buổi ${deckNumber(sess)})</a><span aria-hidden="true">/</span>
         <span aria-current="page">Unit ${deckNumber(uObj.num)}</span>
       </nav>
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
         <div>
-          <p class="eyebrow">${esc(uObj.phaseLabel)} · LỘ TRÌNH T0801</p>
+          <p class="eyebrow">${esc(uObj.phaseLabel)} · TỪ VỰNG LÀM BÀI TẬP VỀ NHÀ</p>
           <h1>Unit ${deckNumber(uObj.num)} <span class="muted" style="font-size:.62em;font-weight:700">(${uObj.rows.length} từ · ${rMeta.label})</span></h1>
         </div>
         <span class="unit-badge ${rRec?.passed ? 'u-done' : rRec ? 'u-progress' : 'u-todo'}" style="font-size:.86rem;padding:6px 14px">${rRec?.passed ? `✓ ${rMeta.label} Đạt (${rRec.bestScore}%)` : rRec ? `${rMeta.label}: ${rRec.bestScore}% (cần ≥80%)` : `${rMeta.label} · Chưa làm`}</span>
@@ -3238,6 +3297,289 @@ document.addEventListener("DOMContentLoaded", () => {
     fmtEl.value = unitQuizFormat;
     fmtEl.addEventListener('change', () => { unitQuizFormat = fmtEl.value; });
     document.querySelector('#unit-timed').addEventListener('change', e => { unitTimed = e.target.checked; });
+  }
+
+  // ===== USER GUIDE VIEW (FULL FEATURE MANUAL WITH ILLUSTRATED MOCKUPS) =====
+  function renderGuide() {
+    activeView = 'guide';
+    const guideItems = [
+      {
+        step: '01 · TỔNG QUAN THANH CÔNG CỤ',
+        title: 'Làm quen giao diện chính & Tìm kiếm nhanh',
+        bullets: [
+          '<strong>① Nút xanh nổi bật “Từ vựng BTVN”:</strong> Đây là khu vực học chính mỗi buổi (60 Buổi · 44 Unit) để làm bài tập về nhà và chụp ảnh nộp Giáo viên.',
+          '<strong>② Nút “Từ phổ biến”:</strong> Kho 1.580+ từ hay ra thi nhất chia 4 chặng (500+ → 850+) không trùng lặp để ôn mở rộng.',
+          '<strong>③ Nút “Sổ tay ôn tập”:</strong> Tự động gom toàn bộ từ bạn hay sai, từ đến hạn ôn và từ bạn bấm ghim sao ⭐.',
+          '<strong>④ Ô Tìm kiếm nhanh (phím tắt /):</strong> Gõ từ tiếng Anh hoặc nghĩa tiếng Việt bất kỳ để tra trong 11.967 mục ETS 2018–2026.',
+          '<strong>⑤ Nút Trăng / Mặt trời:</strong> Bật/tắt chế độ Tối (Dark Mode) bảo vệ mắt khi học buổi tối.',
+        ],
+        caption: 'Minh họa thanh điều hướng chính trên máy tính & điện thoại',
+        svg: `<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minh họa thanh công cụ">
+          <rect width="640" height="240" fill="#f8fafc"/>
+          <rect x="16" y="28" width="608" height="66" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+          <rect x="30" y="45" width="32" height="32" rx="9" fill="#2563eb"/>
+          <text x="46" y="67" text-anchor="middle" fill="#fff" font-size="16" font-weight="800" font-family="sans-serif">H</text>
+          <rect x="74" y="46" width="152" height="30" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+          <text x="86" y="65" fill="#64748b" font-size="11" font-family="sans-serif">Tìm trong 11.967 từ...</text>
+          <rect x="236" y="41" width="142" height="40" rx="11" fill="#059669"/>
+          <text x="307" y="65" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="800" font-family="sans-serif">📅 Từ vựng BTVN</text>
+          <rect x="386" y="46" width="90" height="30" rx="9" fill="#fef3c7" stroke="#fcd34d"/>
+          <text x="431" y="65" text-anchor="middle" fill="#b45309" font-size="11" font-weight="700" font-family="sans-serif">🔥 Phổ biến</text>
+          <rect x="484" y="46" width="84" height="30" rx="9" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="526" y="65" text-anchor="middle" fill="#334155" font-size="11" font-weight="700" font-family="sans-serif">🔖 Sổ tay</text>
+          <circle cx="592" cy="61" r="15" fill="#f1f5f9" stroke="#cbd5e1"/>
+          <text x="592" y="66" text-anchor="middle" font-size="13">🌙</text>
+          <circle cx="307" cy="118" r="13" fill="#dc2626"/><text x="307" y="123" text-anchor="middle" fill="#fff" font-size="12" font-weight="800" font-family="sans-serif">1</text>
+          <line x1="307" y1="84" x2="307" y2="104" stroke="#dc2626" stroke-width="2"/>
+          <text x="307" y="146" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700" font-family="sans-serif">Nội dung học chính mỗi buổi</text>
+          <circle cx="148" cy="118" r="12" fill="#2563eb"/><text x="148" y="122" text-anchor="middle" fill="#fff" font-size="11" font-weight="800" font-family="sans-serif">4</text>
+          <line x1="148" y1="79" x2="148" y2="105" stroke="#2563eb" stroke-width="1.8"/>
+          <text x="148" y="146" text-anchor="middle" fill="#475569" font-size="11" font-family="sans-serif">Tra cứu 11.967 từ</text>
+          <circle cx="431" cy="118" r="12" fill="#d97706"/><text x="431" y="122" text-anchor="middle" fill="#fff" font-size="11" font-weight="800" font-family="sans-serif">2</text>
+          <line x1="431" y1="79" x2="431" y2="105" stroke="#d97706" stroke-width="1.8"/>
+          <circle cx="526" cy="118" r="12" fill="#475569"/><text x="526" y="122" text-anchor="middle" fill="#fff" font-size="11" font-weight="800" font-family="sans-serif">3</text>
+          <line x1="526" y1="79" x2="526" y2="105" stroke="#475569" stroke-width="1.8"/>
+          <circle cx="592" cy="118" r="12" fill="#7c3aed"/><text x="592" y="122" text-anchor="middle" fill="#fff" font-size="11" font-weight="800" font-family="sans-serif">5</text>
+          <line x1="592" y1="79" x2="592" y2="105" stroke="#7c3aed" stroke-width="1.8"/>
+          <rect x="30" y="172" width="580" height="46" rx="12" fill="#ecfdf5" stroke="#6ee7b7"/>
+          <text x="320" y="200" text-anchor="middle" fill="#065f46" font-size="12.5" font-weight="700" font-family="sans-serif">💡 Mẹo: Trên điện thoại, nút xanh “Từ vựng BTVN” luôn hiển thị rõ ngay trên cùng!</text>
+        </svg>`,
+      },
+      {
+        step: '02 · TỪ VỰNG LÀM BÀI TẬP VỀ NHÀ (QUAN TRỌNG NHẤT)',
+        title: 'Cách làm BTVN theo Buổi (01 → 60) & Chụp 1 ảnh báo bài',
+        bullets: [
+          '<strong>Bước 1 — Nhập Họ và tên:</strong> Điền tên của bạn vào ô trên cùng (chỉ cần nhập 1 lần, máy tự lưu) để hiển thị rõ trên Thẻ Báo Bài.',
+          '<strong>Bước 2 — Chọn đúng Buổi học:</strong> Chọn <strong>Buổi 01 → Buổi 60</strong> theo lịch trên lớp. Hệ thống tự động hiện đúng 1–4 bài cần làm (Lần 1, Lần 2, Lần 3, Lần 4).',
+          '<strong>Bước 3 — Làm từng bài đạt ≥ 80%:</strong> Bấm <strong>Làm ngay →</strong> ở từng dòng. Làm xong bài nào sẽ hiện dấu xanh <strong>✓ Đạt</strong> cùng % điểm và giờ hoàn thành.',
+          '<strong>Bước 4 — Chụp đúng 1 ảnh gửi GV:</strong> Khi tất cả các bài trong buổi đều hiện <strong>✓ Đạt</strong>, chụp màn hình khung <strong>Thẻ Báo Bài</strong> (chứa đủ tên bạn + điểm cả buổi) gửi vào nhóm lớp.',
+        ],
+        caption: 'Minh họa Thẻ Báo Bài BTVN (chụp 1 ảnh duy nhất gửi Giáo viên)',
+        svg: `<svg viewBox="0 0 640 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minh họa Thẻ Báo Bài BTVN">
+          <rect width="640" height="270" fill="#f8fafc"/>
+          <rect x="20" y="14" width="600" height="242" rx="16" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+          <text x="38" y="40" fill="#2563eb" font-size="11.5" font-weight="800" font-family="sans-serif">📅 HINI ENGLISH · BÁO CÁO TỪ VỰNG BTVN</text>
+          <rect x="444" y="22" width="160" height="26" rx="13" fill="#ecfdf5" stroke="#6ee7b7"/>
+          <text x="524" y="39" text-anchor="middle" fill="#047857" font-size="11" font-weight="800" font-family="sans-serif">✓ HOÀN THÀNH 4/4 BÀI</text>
+          <rect x="36" y="56" width="568" height="34" rx="10" fill="#f1f5f9" stroke="#e2e8f0"/>
+          <text x="50" y="77" fill="#0f172a" font-size="12.5" font-weight="800" font-family="sans-serif">Học viên: Nguyễn Minh Anh</text>
+          <text x="590" y="77" text-anchor="end" fill="#64748b" font-size="11.5" font-weight="600" font-family="sans-serif">Buổi 12 · Tháng 1</text>
+          <rect x="36" y="100" width="568" height="32" rx="9" fill="#ecfdf5" stroke="#a7f3d0"/>
+          <text x="50" y="120" fill="#0f172a" font-size="12" font-weight="700" font-family="sans-serif">Unit 12  ·  Lần 1 (Học mới)</text>
+          <rect x="454" y="105" width="138" height="22" rx="11" fill="#059669"/><text x="523" y="120" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800" font-family="sans-serif">✓ Đạt · 94% (32/34)</text>
+          <rect x="36" y="138" width="568" height="32" rx="9" fill="#ecfdf5" stroke="#a7f3d0"/>
+          <text x="50" y="158" fill="#0f172a" font-size="12" font-weight="700" font-family="sans-serif">Unit 10  ·  Lần 2 (Ôn +2 buổi)</text>
+          <rect x="454" y="143" width="138" height="22" rx="11" fill="#059669"/><text x="523" y="158" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800" font-family="sans-serif">✓ Đạt · 88% (30/34)</text>
+          <rect x="36" y="176" width="568" height="32" rx="9" fill="#ecfdf5" stroke="#a7f3d0"/>
+          <text x="50" y="196" fill="#0f172a" font-size="12" font-weight="700" font-family="sans-serif">Unit 07  ·  Lần 3 (Ôn +5 buổi)</text>
+          <rect x="454" y="181" width="138" height="22" rx="11" fill="#059669"/><text x="523" y="196" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800" font-family="sans-serif">✓ Đạt · 91% (31/34)</text>
+          <rect x="36" y="214" width="568" height="32" rx="9" fill="#ecfdf5" stroke="#a7f3d0"/>
+          <text x="50" y="234" fill="#0f172a" font-size="12" font-weight="700" font-family="sans-serif">Unit 01  ·  Lần 4 (Chốt +11 buổi)</text>
+          <rect x="454" y="219" width="138" height="22" rx="11" fill="#059669"/><text x="523" y="234" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800" font-family="sans-serif">✓ Đạt · 97% (34/35)</text>
+        </svg>`,
+      },
+      {
+        step: '03 · ĐỌC DANH SÁCH TỪ & NGHE PHÁT ÂM NHANH',
+        title: 'Xem từ loại, phiên âm IPA, nghe loa & ghi chú mẹo nhớ',
+        bullets: [
+          '<strong>① Ngôi sao ⭐:</strong> Bấm để ghim những từ khó vào mục <em>Đã ghim</em> trong Sổ tay ôn tập.',
+          '<strong>② Nút loa 🔊 ngay phía ngoài:</strong> Bấm là nghe phát âm chuẩn Anh–Mỹ ngay lập tức mà <strong>không bị mở thẻ</strong> — cực tiện khi lướt nhanh 30 từ trên điện thoại.',
+          '<strong>③ Từ loại & Phiên âm IPA:</strong> Hiển thị sẵn <code>(v)</code>, <code>(n)</code>, <code>(adj)</code>, <code>(adv)</code>… cùng phiên âm <code>/.../</code> ngay cạnh từ.',
+          '<strong>④ Chạm vào thẻ để mở sâu:</strong> Xem câu ví dụ trích đề thi thật ETS + dịch nghĩa tiếng Việt, họ từ (Word Family) và tự ghi <strong>Mẹo nhớ cá nhân</strong>.',
+        ],
+        caption: 'Minh họa cấu trúc thẻ từ vựng với nút loa & từ loại hiển thị ngay bên ngoài',
+        svg: `<svg viewBox="0 0 640 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minh họa thẻ từ vựng">
+          <rect width="640" height="245" fill="#f8fafc"/>
+          <rect x="24" y="22" width="592" height="84" rx="14" fill="#ffffff" stroke="#93c5fd" stroke-width="1.8"/>
+          <rect x="38" y="46" width="32" height="32" rx="9" fill="#fef3c7" stroke="#fcd34d"/><text x="54" y="67" text-anchor="middle" font-size="15">⭐</text>
+          <rect x="76" y="46" width="32" height="32" rx="9" fill="#eff6ff" stroke="#93c5fd"/><text x="92" y="67" text-anchor="middle" font-size="15">🔊</text>
+          <text x="122" y="57" fill="#64748b" font-size="12" font-weight="700" font-family="sans-serif">#1</text>
+          <text x="142" y="57" fill="#0f172a" font-size="16" font-weight="800" font-family="sans-serif">accommodate</text>
+          <text x="260" y="57" fill="#2563eb" font-size="13.5" font-weight="700" font-style="italic" font-family="sans-serif">(v)</text>
+          <text x="285" y="57" fill="#64748b" font-size="13" font-family="sans-serif">/əkɑmədeɪt/</text>
+          <text x="122" y="82" fill="#334155" font-size="13" font-family="sans-serif">tiếp nhận, đáp ứng sức chứa</text>
+          <rect x="448" y="48" width="108" height="24" rx="12" fill="#fffbeb" stroke="#fde68a"/><text x="502" y="64" text-anchor="middle" fill="#b45309" font-size="10.5" font-weight="700" font-family="sans-serif">🔥 19 lần · 8/8 năm</text>
+          <rect x="562" y="48" width="34" height="24" rx="8" fill="#dbeafe"/><text x="579" y="64" text-anchor="middle" fill="#1d4ed8" font-size="11" font-weight="800" font-family="sans-serif">B2</text>
+          <rect x="24" y="114" width="592" height="108" rx="14" fill="#fbfdff" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+          <rect x="40" y="128" width="560" height="46" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+          <rect x="40" y="128" width="4" height="46" rx="2" fill="#2563eb"/>
+          <text x="54" y="147" fill="#0f172a" font-size="12" font-family="sans-serif">The new conference room can <tspan fill="#1d4ed8" font-weight="800">accommodate</tspan> up to 200 guests.</text>
+          <text x="54" y="165" fill="#64748b" font-size="11.5" font-family="sans-serif">Dịch nghĩa: Phòng hội nghị mới có thể đáp ứng sức chứa tối đa 200 khách.</text>
+          <rect x="40" y="182" width="560" height="30" rx="9" fill="#fefce8" stroke="#fef08a"/>
+          <text x="54" y="201" fill="#854d0e" font-size="11.5" font-weight="700" font-family="sans-serif">💡 Mẹo nhớ cá nhân: 2 chữ c + 2 chữ m → đủ chỗ cho 2 cặp đôi!</text>
+        </svg>`,
+      },
+      {
+        step: '04 · 4 CHẾ ĐỘ LUYỆN TẬP & NHỚ SÂU THÔNG MINH',
+        title: 'Lật thẻ, Trắc nghiệm, Nghe chọn từ & Gõ chính tả',
+        bullets: [
+          '<strong>Lật thẻ (Gợi ý cho Lần 1):</strong> Xem mặt từ, tự nhẩm nghĩa rồi lật thẻ chấm 1 trong 4 mức (<em>Quên · Khó · Nhớ tốt · Rất dễ</em>). Từ nào bấm <strong>Quên</strong> sẽ tự động quay lại ngay trong phiên đó!',
+          '<strong>Trắc nghiệm (Gợi ý cho Lần 2 &amp; 4):</strong> Chọn nghĩa tiếng Việt hoặc điền từ vào câu trích từ đề thi thật ETS, có đồng hồ 20 giây/câu (có thể bật/tắt).',
+          '<strong>Nghe chọn từ (Gợi ý cho Lần 3):</strong> Nghe phát âm Anh–Mỹ (tùy chỉnh tốc độ 0.75× / 1× / 1.1×) rồi chọn từ đúng — luyện phản xạ cực tốt cho Listening.',
+          '<strong>Gõ chính tả:</strong> Nhập từ tiếng Anh kèm nút gợi ý từng chữ cái để nhớ mặt chữ dài lâu.',
+        ],
+        caption: 'Minh họa 4 chế độ luyện tập và 4 mức tự chấm trí nhớ thông minh',
+        svg: `<svg viewBox="0 0 640 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minh họa 4 chế độ luyện tập">
+          <rect width="640" height="245" fill="#f8fafc"/>
+          <rect x="24" y="20" width="138" height="92" rx="14" fill="#ffffff" stroke="#3b82f6" stroke-width="1.8"/>
+          <rect x="38" y="34" width="34" height="34" rx="10" fill="#eff6ff"/><text x="55" y="56" text-anchor="middle" font-size="16">🃏</text>
+          <text x="38" y="84" fill="#0f172a" font-size="13" font-weight="800" font-family="sans-serif">Lật thẻ</text>
+          <text x="38" y="100" fill="#047857" font-size="10.5" font-weight="700" font-family="sans-serif">Gợi ý Lần 1</text>
+          <rect x="174" y="20" width="138" height="92" rx="14" fill="#ffffff" stroke="#10b981" stroke-width="1.8"/>
+          <rect x="188" y="34" width="34" height="34" rx="10" fill="#ecfdf5"/><text x="205" y="56" text-anchor="middle" font-size="16">✅</text>
+          <text x="188" y="84" fill="#0f172a" font-size="13" font-weight="800" font-family="sans-serif">Trắc nghiệm</text>
+          <text x="188" y="100" fill="#047857" font-size="10.5" font-weight="700" font-family="sans-serif">Gợi ý Lần 2 &amp; 4</text>
+          <rect x="324" y="20" width="138" height="92" rx="14" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.8"/>
+          <rect x="338" y="34" width="34" height="34" rx="10" fill="#f5f3ff"/><text x="355" y="56" text-anchor="middle" font-size="16">🎧</text>
+          <text x="338" y="84" fill="#0f172a" font-size="13" font-weight="800" font-family="sans-serif">Nghe chọn từ</text>
+          <text x="338" y="100" fill="#6d28d9" font-size="10.5" font-weight="700" font-family="sans-serif">Gợi ý Lần 3</text>
+          <rect x="474" y="20" width="142" height="92" rx="14" fill="#ffffff" stroke="#f59e0b" stroke-width="1.8"/>
+          <rect x="488" y="34" width="34" height="34" rx="10" fill="#fffbeb"/><text x="505" y="56" text-anchor="middle" font-size="16">⌨️</text>
+          <text x="488" y="84" fill="#0f172a" font-size="13" font-weight="800" font-family="sans-serif">Gõ chính tả</text>
+          <text x="488" y="100" fill="#b45309" font-size="10.5" font-weight="700" font-family="sans-serif">Chốt mặt chữ</text>
+          <text x="28" y="144" fill="#475569" font-size="12" font-weight="700" font-family="sans-serif">Trong chế độ Lật thẻ — 4 mức tự chấm giãn lịch ôn tự động:</text>
+          <rect x="24" y="156" width="138" height="62" rx="12" fill="#fff1f2" stroke="#fecdd3"/>
+          <text x="93" y="183" text-anchor="middle" fill="#be123c" font-size="13" font-weight="800" font-family="sans-serif">1 · Quên</text>
+          <text x="93" y="202" text-anchor="middle" fill="#be123c" font-size="10.5" font-family="sans-serif">Hỏi lại ngay</text>
+          <rect x="174" y="156" width="138" height="62" rx="12" fill="#fffbeb" stroke="#fde68a"/>
+          <text x="243" y="183" text-anchor="middle" fill="#b45309" font-size="13" font-weight="800" font-family="sans-serif">2 · Khó</text>
+          <text x="243" y="202" text-anchor="middle" fill="#b45309" font-size="10.5" font-family="sans-serif">Ôn sau 1 ngày</text>
+          <rect x="324" y="156" width="138" height="62" rx="12" fill="#ecfdf5" stroke="#a7f3d0"/>
+          <text x="393" y="183" text-anchor="middle" fill="#047857" font-size="13" font-weight="800" font-family="sans-serif">3 · Nhớ tốt</text>
+          <text x="393" y="202" text-anchor="middle" fill="#047857" font-size="10.5" font-family="sans-serif">Ôn sau 3 ngày</text>
+          <rect x="474" y="156" width="142" height="62" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+          <text x="545" y="183" text-anchor="middle" fill="#1d4ed8" font-size="13" font-weight="800" font-family="sans-serif">4 · Rất dễ</text>
+          <text x="545" y="202" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-family="sans-serif">Ôn sau 6 ngày</text>
+        </svg>`,
+      },
+      {
+        step: '05 · KHO TỪ VỰNG PHỔ BIẾN (500+ → 850+ KHÔNG TRÙNG LẶP)',
+        title: 'Học nối tiếp 4 chặng & Chế độ Đọc hết tìm từ mới',
+        bullets: [
+          '<strong>4 Chặng nối tiếp 0% trùng lặp:</strong> Chặng 1 (<em>500+</em>) → Chặng 2 (<em>650+</em>) → Chặng 3 (<em>750+</em>) → Chặng 4 (<em>850+</em>). Chặng sau chỉ chứa từ mới chưa từng có ở chặng trước.',
+          '<strong>Mục Tổng hợp 500+ → 850+:</strong> Gộp trọn vẹn toàn bộ từ phổ biến từ cơ bản đến nâng cao để bạn đọc lướt một mạch.',
+          '<strong>Chuyển đổi linh hoạt “Chia Bộ” ↔ “Đọc hết”:</strong> Bấm <strong>Đọc hết</strong> để lọc riêng <em>Từ mới chưa học</em>, sắp xếp A–Z hoặc theo Loại từ.',
+        ],
+        caption: 'Minh họa 4 Chặng không trùng lặp & nút chuyển đổi chế độ Đọc hết',
+        svg: `<svg viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minh họa 4 chặng không trùng lặp">
+          <rect width="640" height="230" fill="#f8fafc"/>
+          <rect x="20" y="20" width="140" height="92" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="32" y="42" fill="#b45309" font-size="10" font-weight="800" font-family="sans-serif">🔥 Chặng 1</text>
+          <text x="32" y="64" fill="#0f172a" font-size="13.5" font-weight="800" font-family="sans-serif">Cấp tốc 500+</text>
+          <text x="32" y="84" fill="#047857" font-size="11" font-weight="700" font-family="sans-serif">#1 – #102 (4 bộ)</text>
+          <rect x="172" y="20" width="140" height="92" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="184" y="42" fill="#b45309" font-size="10" font-weight="800" font-family="sans-serif">⚡ Chặng 2</text>
+          <text x="184" y="64" fill="#0f172a" font-size="13.5" font-weight="800" font-family="sans-serif">Cốt lõi 650+</text>
+          <text x="184" y="84" fill="#047857" font-size="11" font-weight="700" font-family="sans-serif">+159 từ mới</text>
+          <rect x="324" y="20" width="140" height="92" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="336" y="42" fill="#b45309" font-size="10" font-weight="800" font-family="sans-serif">🎯 Chặng 3</text>
+          <text x="336" y="64" fill="#0f172a" font-size="13.5" font-weight="800" font-family="sans-serif">Trọng tâm 750+</text>
+          <text x="336" y="84" fill="#047857" font-size="11" font-weight="700" font-family="sans-serif">+344 từ mới</text>
+          <rect x="476" y="20" width="144" height="92" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="488" y="42" fill="#b45309" font-size="10" font-weight="800" font-family="sans-serif">🚀 Chặng 4</text>
+          <text x="488" y="64" fill="#0f172a" font-size="13.5" font-weight="800" font-family="sans-serif">Bứt phá 850+</text>
+          <text x="488" y="84" fill="#047857" font-size="11" font-weight="700" font-family="sans-serif">+975 từ mới</text>
+          <rect x="20" y="128" width="600" height="80" rx="15" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.6"/>
+          <text x="38" y="156" fill="#065f46" font-size="13.5" font-weight="800" font-family="sans-serif">📚 Tổng hợp 500+ → 850+ (Trọn bộ 0% trùng lặp)</text>
+          <text x="38" y="178" fill="#475569" font-size="11.5" font-family="sans-serif">Chuyển nhanh giữa 2 chế độ xem:</text>
+          <rect x="370" y="148" width="112" height="36" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="426" y="170" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="700" font-family="sans-serif">🗂️ Chia Bộ</text>
+          <rect x="490" y="148" width="114" height="36" rx="10" fill="#2563eb"/>
+          <text x="547" y="170" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800" font-family="sans-serif">📖 Đọc hết</text>
+        </svg>`,
+      },
+      {
+        step: '06 · KHO 8 BỘ ĐỀ ETS 2018–2026 & LUYỆN NHANH',
+        title: 'Ôn đúng từ vựng của từng đề ETS đang giải trên lớp',
+        bullets: [
+          '<strong>Chọn Năm ETS → Test → Part 5 / 6 / 7:</strong> Sau khi giải đề ETS 2018, 2019, 2020, 2022, 2023, 2024 hoặc 2026, bạn vào đúng Test &amp; Part đó để xem lại trọn bộ từ vựng B1–C2 kèm câu gốc.',
+          '<strong>Luyện nhanh xuyên bộ đề (ở Trang chủ):</strong> Tự do phối hợp bộ lọc theo Năm ETS, Cấp độ (B1–C2), Chủ đề công việc và Trạng thái học để tạo bài test nhanh 10–30 câu.',
+        ],
+        caption: 'Minh họa lộ trình tra cứu theo Năm ETS → Test → Part 5 / 6 / 7',
+        svg: `<svg viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minh họa 8 bộ đề ETS">
+          <rect width="640" height="210" fill="#f8fafc"/>
+          <rect x="24" y="24" width="176" height="162" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="40" y="52" fill="#2563eb" font-size="11" font-weight="800" font-family="sans-serif">BƯỚC 1 · CHỌN NĂM</text>
+          <rect x="40" y="66" width="66" height="28" rx="8" fill="#eff6ff" stroke="#93c5fd"/><text x="73" y="84" text-anchor="middle" fill="#1d4ed8" font-size="11" font-weight="700" font-family="sans-serif">ETS 2026</text>
+          <rect x="114" y="66" width="70" height="28" rx="8" fill="#f1f5f9"/><text x="149" y="84" text-anchor="middle" fill="#334155" font-size="11" font-weight="700" font-family="sans-serif">ETS 2024</text>
+          <rect x="40" y="102" width="66" height="28" rx="8" fill="#f1f5f9"/><text x="73" y="120" text-anchor="middle" fill="#334155" font-size="11" font-weight="700" font-family="sans-serif">ETS 2023</text>
+          <rect x="114" y="102" width="70" height="28" rx="8" fill="#f1f5f9"/><text x="149" y="120" text-anchor="middle" fill="#334155" font-size="11" font-weight="700" font-family="sans-serif">ETS 2019</text>
+          <text x="40" y="160" fill="#64748b" font-size="11" font-family="sans-serif">Đủ 8 bộ 2018–2026</text>
+          <text x="214" y="110" fill="#2563eb" font-size="22" font-weight="800" font-family="sans-serif">→</text>
+          <rect x="238" y="24" width="164" height="162" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="254" y="52" fill="#2563eb" font-size="11" font-weight="800" font-family="sans-serif">BƯỚC 2 · CHỌN TEST</text>
+          <rect x="254" y="68" width="132" height="30" rx="9" fill="#eff6ff" stroke="#93c5fd"/><text x="320" y="87" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="800" font-family="sans-serif">Test 01 · 180 từ</text>
+          <rect x="254" y="106" width="132" height="30" rx="9" fill="#f8fafc" stroke="#e2e8f0"/><text x="320" y="125" text-anchor="middle" fill="#334155" font-size="12" font-weight="600" font-family="sans-serif">Test 02 · 175 từ</text>
+          <text x="254" y="160" fill="#64748b" font-size="11" font-family="sans-serif">Trọn bộ 70 đề thật</text>
+          <text x="416" y="110" fill="#2563eb" font-size="22" font-weight="800" font-family="sans-serif">→</text>
+          <rect x="440" y="24" width="176" height="162" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="456" y="52" fill="#2563eb" font-size="11" font-weight="800" font-family="sans-serif">BƯỚC 3 · CHỌN PART</text>
+          <rect x="456" y="68" width="144" height="28" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/><text x="528" y="86" text-anchor="middle" fill="#047857" font-size="11.5" font-weight="800" font-family="sans-serif">Part 5 · Câu 101–130</text>
+          <rect x="456" y="102" width="144" height="28" rx="8" fill="#eff6ff" stroke="#93c5fd"/><text x="528" y="120" text-anchor="middle" fill="#1d4ed8" font-size="11.5" font-weight="800" font-family="sans-serif">Part 6 · Câu 131–146</text>
+          <rect x="456" y="136" width="144" height="28" rx="8" fill="#f5f3ff" stroke="#c4b5fd"/><text x="528" y="154" text-anchor="middle" fill="#6d28d9" font-size="11.5" font-weight="800" font-family="sans-serif">Part 7 · Câu 147–200</text>
+        </svg>`,
+      },
+      {
+        step: '07 · SỔ TAY ÔN TẬP & SAO LƯU TIẾN ĐỘ',
+        title: 'Quản lý từ sai, từ đã ghim & Đồng bộ khi đổi máy',
+        bullets: [
+          '<strong>4 Ngăn ôn tập tự động:</strong> <em>Hay sai</em> (từ bạn vừa chọn nhầm), <em>Đến hạn ôn</em> (tự nhắc theo lịch thông minh), <em>Hay quên ⚠️</em> (sai ≥ 3 lần), và <em>Đã ghim ⭐</em>.',
+          '<strong>Lịch sử làm bài:</strong> Lưu lại toàn bộ các lượt bạn đã luyện (ngày giờ, chế độ, % điểm).',
+          '<strong>Sao lưu &amp; Khôi phục tiến độ (ở cuối Sổ tay):</strong> Vì dữ liệu lưu trên trình duyệt của từng thiết bị, nếu bạn đổi điện thoại hoặc máy tính, hãy bấm <strong>Sao lưu tiến độ</strong> tải file về rồi bấm <strong>Khôi phục tiến độ</strong> ở máy mới.',
+        ],
+        caption: 'Minh họa 4 ngăn Sổ tay ôn tập và nút Sao lưu / Khôi phục tiến độ',
+        svg: `<svg viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minh họa Sổ tay ôn tập và Sao lưu">
+          <rect width="640" height="210" fill="#f8fafc"/>
+          <rect x="24" y="20" width="592" height="170" rx="16" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="42" y="48" fill="#0f172a" font-size="14" font-weight="800" font-family="sans-serif">🔖 Sổ tay ôn tập</text>
+          <rect x="42" y="64" width="128" height="36" rx="18" fill="#2563eb"/><text x="106" y="86" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800" font-family="sans-serif">Hay sai · 8</text>
+          <rect x="180" y="64" width="136" height="36" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/><text x="248" y="86" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="700" font-family="sans-serif">Đến hạn ôn · 14</text>
+          <rect x="326" y="64" width="134" height="36" rx="18" fill="#fff1f2" stroke="#fecdd3"/><text x="393" y="86" text-anchor="middle" fill="#be123c" font-size="11.5" font-weight="700" font-family="sans-serif">Hay quên ⚠️ · 3</text>
+          <rect x="470" y="64" width="128" height="36" rx="18" fill="#fffbeb" stroke="#fcd34d"/><text x="534" y="86" text-anchor="middle" fill="#b45309" font-size="11.5" font-weight="700" font-family="sans-serif">Đã ghim ⭐ · 12</text>
+          <line x1="42" y1="118" x2="598" y2="118" stroke="#e2e8f0"/>
+          <rect x="42" y="134" width="170" height="36" rx="10" fill="#eff6ff" stroke="#93c5fd"/><text x="127" y="156" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="800" font-family="sans-serif">⬇️ Sao lưu tiến độ</text>
+          <rect x="224" y="134" width="178" height="36" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/><text x="313" y="156" text-anchor="middle" fill="#047857" font-size="12" font-weight="800" font-family="sans-serif">⬆️ Khôi phục tiến độ</text>
+          <text x="418" y="156" fill="#64748b" font-size="11" font-family="sans-serif">An toàn khi đổi máy</text>
+        </svg>`,
+      },
+    ];
+
+    main.innerHTML = `<section class="subhero">
+      <a class="back" href="${hrefHome()}">${icon('back')} Về trang chủ</a>
+      <p class="eyebrow">CẨM NANG HỌC VIÊN · HINI READING LAB</p>
+      <h1>Hướng dẫn sử dụng</h1>
+      <p class="lede">Tổng hợp đầy đủ <strong>7 chức năng cốt lõi</strong> kèm hình ảnh minh họa trực quan giúp bạn làm <strong>Từ vựng làm bài tập về nhà</strong> đúng lịch, chụp 1 ảnh gửi Giáo viên và tận dụng tối đa kho 11.967 từ đề thi thật ETS 2018–2026.</p>
+      <div class="actions" style="margin-top:14px">
+        <a class="button primary" href="${hrefRoadmap()}">${icon('calendar')} Vào làm Từ vựng BTVN ngay ${icon('arrow')}</a>
+        <a class="button secondary" href="${hrefHighFreq()}">${icon('flame')} Mở kho Từ phổ biến</a>
+      </div>
+    </section>
+
+    <div class="guide-grid">
+      ${guideItems.map(item => `<article class="guide-card">
+        <div class="guide-copy">
+          <span class="guide-step-pill">${item.step}</span>
+          <h2>${item.title}</h2>
+          <ul class="guide-list">${item.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+        </div>
+        <figure class="guide-illus">
+          ${item.svg}
+          <figcaption class="guide-caption">${item.caption}</figcaption>
+        </figure>
+      </article>`).join('')}
+    </div>
+
+    <section class="daily-mix-card" style="margin-top:22px">
+      <div class="daily-mix-copy">
+        <p class="eyebrow">${icon('sparkle')} SẴN SÀNG BẮT ĐẦU</p>
+        <h2>Bắt đầu làm Từ vựng làm bài tập về nhà ngay hôm nay!</h2>
+        <p class="muted">Đừng quên nhập Họ và tên ở đầu trang để Thẻ Báo Bài hiện đúng tên bạn khi chụp gửi Giáo viên nhé.</p>
+      </div>
+      <div class="daily-mix-actions">
+        <a class="button primary" href="${hrefRoadmap()}">${icon('calendar')} Mở Từ vựng BTVN ${icon('arrow')}</a>
+        <a class="button secondary" href="${hrefHome()}">Về trang chủ</a>
+      </div>
+    </section>`;
   }
 
   // ===== HIGH-FREQUENCY HUB (4 NON-OVERLAPPING STAGES + COMBINED 1,592 COLLECTION + DUAL VIEW) =====
@@ -3582,9 +3924,9 @@ document.addEventListener("DOMContentLoaded", () => {
           <h1>Tổng hợp Từ vựng<br><em>TOEIC Reading</em></h1>
           <p class="lede">Kho từ vựng B1–C2 đầy đủ nhất qua ${years.length} bộ đề ETS (${years.join(', ')}). Tích hợp <strong>Lộ trình 4 Chặng không trùng lặp (500+ → 850+)</strong>, <strong>ôn tập lặp lại ngắt quãng</strong>, dịch nghĩa chi tiết &amp; giao diện tối bảo vệ mắt.</p>
           <div class="hero-actions">
-            <a class="button hero-cta" href="${hrefRoadmap()}">${icon('calendar')} Lộ trình T0801 (60 Buổi · 44 Unit) ${icon('arrow')}</a>
+            <a class="button hero-cta" href="${hrefRoadmap()}">${icon('calendar')} Từ vựng làm bài tập về nhà ${icon('arrow')}</a>
+            <a class="button ghost-light" href="${hrefGuide()}">${icon('help')} Hướng dẫn sử dụng</a>
             <a class="button ghost-light" href="${hrefHighFreq()}">Từ phổ biến ETS</a>
-            <a class="button ghost-light" href="#years">8 bộ đề ETS</a>
           </div>
           <div class="hero-pills">
             <span>${icon('check')} Unit 1–12 Nền A1–A2 · Unit 13–44 ETS thật</span>
@@ -4449,7 +4791,8 @@ document.addEventListener("DOMContentLoaded", () => {
       if (target) target.scrollIntoView({behavior: 'smooth'});
       return;
     }
-    if (route.view === 'roadmap') renderRoadmap();
+    if (route.view === 'guide') renderGuide();
+    else if (route.view === 'roadmap') renderRoadmap();
     else if (route.view === 'highfreq') renderHighFreq();
     else if (route.view === 'notebook') {
       notebookCategory = 'all';
@@ -4862,7 +5205,7 @@ document.addEventListener("DOMContentLoaded", () => {
           timed: unitTimed,
           t0801RoundKey: `u${uObj.num}-r${rNum}`,
           t0801Session: Number(state.prefs.t0801Session) || 1,
-          title: `T0801 · Unit ${deckNumber(uObj.num)} · Lần ${rNum}`,
+          title: `Từ vựng BTVN · Unit ${deckNumber(uObj.num)} · Lần ${rNum}`,
         });
       }
       return;
@@ -4877,7 +5220,7 @@ document.addEventListener("DOMContentLoaded", () => {
         timed: unitTimed,
         t0801RoundKey: `srs-b${sessNum}`,
         t0801Session: sessNum,
-        title: `T0801 · Ôn SRS Buổi ${deckNumber(sessNum)}`,
+        title: `Từ vựng BTVN · Ôn SRS Buổi ${deckNumber(sessNum)}`,
       });
       return;
     }
@@ -5000,8 +5343,9 @@ document.addEventListener("DOMContentLoaded", () => {
         <kbd class="search-kbd" aria-hidden="true">/</kbd>
       </label>
       <div class="top-nav-links">
-        <a href="#view=roadmap" class="rm-nav-btn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Lộ trình T0801</span></a>
+        <a href="#view=roadmap" class="rm-nav-btn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg><span>Từ vựng BTVN</span></a>
         <a href="#view=highfreq" class="hf-nav-btn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.5 3.5-2.5 5.5-2.5 8.5a3.5 3.5 0 0 0 7 0c0-2-1-3.5-2-5 2.5 1 4.5 3.5 4.5 6.5a7 7 0 1 1-14 0c0-4.2 3-7 7-10Z"/></svg><span>Từ phổ biến</span></a>
+        <a href="#view=guide" class="guide-nav-btn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.4 1.6c-.8.8-1.9 1.2-1.9 2.4m0 3.5h.01"/></svg><span>Hướng dẫn</span></a>
         <a href="#view=notebook" class="notebook"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span>Sổ tay ôn tập</span></a>
         <button id="theme-toggle" class="theme-btn" type="button" aria-label="Chuyển đổi giao diện Sáng / Tối"></button>
       </div>
