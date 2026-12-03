@@ -2044,8 +2044,14 @@ progress::-moz-progress-bar {
 @media (max-width: 640px) {
   .sm2-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mem-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hf-nav-btn span, .guide-nav-btn span { display: none; }
-  .rm-nav-btn { min-height: 40px; padding: 0 11px; font-size: .82rem; }
+  .brand b { display: none; }
+  .top-nav-links { gap: 5px; }
+  .hf-nav-btn span, .guide-nav-btn span, .notebook span { display: none; }
+  .hf-nav-btn, .guide-nav-btn, .notebook {
+    min-width: 34px; min-height: 34px; padding: 0 7px; justify-content: center;
+  }
+  .theme-btn { width: 34px; height: 34px; flex: 0 0 34px; border-radius: 10px; }
+  .rm-nav-btn { min-height: 38px; padding: 0 10px; font-size: .8rem; gap: 5px; border-radius: 11px; }
   .rm-nav-btn svg { width: 18px; height: 18px; flex: 0 0 18px; }
   .t0801-controls { grid-template-columns: 1fr; }
   .report-card { padding: 14px 14px; }
@@ -2067,6 +2073,9 @@ progress::-moz-progress-bar {
 }
 @media (max-width: 520px) {
   .tier-grid, .unit-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 390px) {
+  .brand span:last-child { display: none; }
 }
 
 </style>
@@ -3113,7 +3122,7 @@ document.addEventListener("DOMContentLoaded", () => {
             return `<div class="report-task ${recR?.passed ? 'is-pass' : ''}">
               <div class="report-task-main">
                 <div class="report-task-title">
-                  <span>Ôn tập Từ vựng Nền theo lịch SRS</span>
+                  <span>Ôn tập Từ vựng Nền theo lịch định kỳ</span>
                   <span class="round-chip r4">Buổi ${deckNumber(sess)}</span>
                 </div>
                 <span class="report-task-sub">30 từ ưu tiên đến hạn ôn &amp; từ hay sai trong 44 Unit · Đạt ≥80% để hoàn thành</span>
@@ -3121,7 +3130,7 @@ document.addEventListener("DOMContentLoaded", () => {
               <div class="report-task-right">
                 ${recR ? `<span class="report-score-pill ${recR.passed ? 'pass' : 'fail'}">${recR.passed ? '✓ Đạt' : 'Chưa đạt'} · ${recR.bestScore}% (${recR.correct}/${recR.total}) · ${modeShort[recR.mode] || recR.mode}</span>`
                   : `<span class="report-score-pill todo">Chưa làm</span>`}
-                <button type="button" class="button primary compact" data-t0801-srs="quiz" data-sess-num="${sess}">Trắc nghiệm SRS</button>
+                <button type="button" class="button primary compact" data-t0801-srs="quiz" data-sess-num="${sess}">Trắc nghiệm ôn tập</button>
                 <button type="button" class="button secondary compact" data-t0801-srs="flash" data-sess-num="${sess}">Lật thẻ</button>
               </div>
             </div>`;
@@ -3147,7 +3156,7 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
       <div class="report-foot">
         <span>📸 Chụp màn hình khung này (1 ảnh duy nhất) gửi Giáo viên sau khi hoàn thành đủ bài của Buổi ${deckNumber(sess)}.</span>
-        <span>Tiến độ 44 Unit: <strong>${coreDoneRounds}/${44 * 4}</strong> lượt SRS đạt</span>
+        <span>Tiến độ 44 Unit: <strong>${coreDoneRounds}/${44 * 4}</strong> lượt ôn đạt</span>
       </div>
     </section>
 
@@ -3177,7 +3186,7 @@ document.addEventListener("DOMContentLoaded", () => {
           return `<a class="unit-card ${cardCls}" href="${hrefRoadmapUnit(u.num, nextRound)}">
             <div class="unit-head">
               <span class="unit-num">Unit ${deckNumber(u.num)} <span class="stage-pill" style="margin-left:4px">${u.stagePill}</span></span>
-              <div class="round-dots" title="Tiến độ 4 lần ôn SRS">
+              <div class="round-dots" title="Tiến độ 4 lần ôn định kỳ">
                 ${[1, 2, 3, 4].map(r => `<span class="round-dot ${state.t0801Rounds[`u${u.num}-r${r}`]?.passed ? 'is-pass' : ''}">L${r}</span>`).join('')}
               </div>
             </div>
@@ -3185,7 +3194,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ${conceptProgressBar(u.concepts)}
             <div class="unit-meta">
               <span>${doneW}/${u.rows.length} từ thuộc</span>
-              <span>· ${roundsDone}/4 lần SRS</span>
+              <span>· ${roundsDone}/4 lần ôn</span>
             </div>
             <div class="unit-foot">
               <span>${esc(u.subtitle)}</span>
@@ -3241,7 +3250,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <span class="unit-badge ${rRec?.passed ? 'u-done' : rRec ? 'u-progress' : 'u-todo'}" style="font-size:.86rem;padding:6px 14px">${rRec?.passed ? `✓ ${rMeta.label} Đạt (${rRec.bestScore}%)` : rRec ? `${rMeta.label}: ${rRec.bestScore}% (cần ≥80%)` : `${rMeta.label} · Chưa làm`}</span>
       </div>
       <p class="lede">${esc(uObj.subtitle)} · ${doneW}/${uObj.rows.length} từ đã thuộc · ${examCount(uObj.rows)} câu điền từ ngữ cảnh.</p>
-      <div class="round-pills" role="group" aria-label="Chọn lần ôn SRS">
+      <div class="round-pills" role="group" aria-label="Chọn lần ôn tập">
         ${[1, 2, 3, 4].map(r => {
           const recI = state.t0801Rounds[`u${uObj.num}-r${r}`];
           return `<button type="button" class="round-pill-btn ${recI?.passed ? 'is-pass' : ''}" data-t0801-round="${r}" aria-pressed="${r === t0801ActiveRound}">
@@ -3930,7 +3939,7 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
           <div class="hero-pills">
             <span>${icon('check')} Unit 1–12 Nền A1–A2 · Unit 13–44 ETS thật</span>
-            <span>${icon('check')} Lịch SRS 4 lần + Thẻ chụp gửi GV</span>
+            <span>${icon('check')} Lịch ôn 4 lần + Thẻ chụp gửi GV</span>
             <span>${icon('check')} ${vn(all.length)} mục ETS 2018–2026 &amp; Dark Mode</span>
           </div>
         </div>
@@ -4169,15 +4178,20 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderSearch() {
     activeView = 'search';
     const query = normalized(globalSearch.value);
-    const basePool = searchYear === 'all' ? all : (yearRows[searchYear] || []);
-    const allMatched = all.filter(row => matchesQuery(row, query));
+    const basePool = searchYear === 'all' ? allStudyRows : searchYear === 'NỀN' ? foundationRows : (yearRows[searchYear] || []);
+    const allMatched = allStudyRows.filter(row => matchesQuery(row, query));
     const visible = basePool.filter(row => matchesQuery(row, query)).sort((a, b) =>
       Number(normalized(b.term).startsWith(query)) - Number(normalized(a.term).startsWith(query)));
-    const yearChips = [['all', `Tất cả · ${vn(allMatched.length)}`], ...years.map(y => {
-      const cnt = allMatched.filter(r => r.year === y).length;
-      return [y, `${y} · ${cnt}`];
-    })];
-    main.innerHTML = `<section class="subhero"><p class="eyebrow">TRA CỨU TOÀN BỘ · ETS ${years[0]}–${years.at(-1)}</p><h1>Kết quả tìm kiếm</h1>
+    const foundCnt = allMatched.filter(r => r.year === 'NỀN').length;
+    const yearChips = [
+      ['all', `Tất cả · ${vn(allMatched.length)}`],
+      ...(foundCnt ? [['NỀN', `Nền A1–A2 · ${foundCnt}`]] : []),
+      ...years.map(y => {
+        const cnt = allMatched.filter(r => r.year === y).length;
+        return [y, `${y} · ${cnt}`];
+      }),
+    ];
+    main.innerHTML = `<section class="subhero"><p class="eyebrow">TRA CỨU TOÀN BỘ · NỀN TẢNG &amp; ETS ${years[0]}–${years.at(-1)}</p><h1>Kết quả tìm kiếm</h1>
         <p class="lede" role="status">“${esc(globalSearch.value.trim())}” · ${vn(visible.length)} mục phù hợp</p></section>
       <div class="chips" aria-label="Lọc theo bộ đề">${chips(yearChips, 'data-search-year', searchYear)}</div>
       <div class="word-list">${visible.length ? visible.slice(0, listLimit).map(row => vocabularyRow(row, true)).join('')
@@ -4893,7 +4907,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const cleanNotes = {};
         if (isPlainObj(incoming.notes)) {
           for (const [k, v] of Object.entries(incoming.notes)) {
-            if (conceptByKey.has(k) && typeof v === 'string' && v.trim()) cleanNotes[k] = v.trim().slice(0, 500);
+            if ((conceptByKey.has(k) || foundationKeys.has(k)) && typeof v === 'string' && v.trim()) cleanNotes[k] = v.trim().slice(0, 500);
           }
         }
         const cleanUnits = {};
@@ -5085,7 +5099,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (txt) state.notes[k] = txt;
       else delete state.notes[k];
       save();
-      const row = conceptByKey.get(k)?.rep;
+      const row = conceptByKey.get(k)?.rep || foundationRows.find(r => baseTermKey(r) === k);
       if (wrap && row) wrap.outerHTML = mnemonicBlockHtml(row, false);
       return;
     }
@@ -5220,7 +5234,7 @@ document.addEventListener("DOMContentLoaded", () => {
         timed: unitTimed,
         t0801RoundKey: `srs-b${sessNum}`,
         t0801Session: sessNum,
-        title: `Từ vựng BTVN · Ôn SRS Buổi ${deckNumber(sessNum)}`,
+        title: `Từ vựng BTVN · Ôn tổng hợp Buổi ${deckNumber(sessNum)}`,
       });
       return;
     }
